@@ -1,0 +1,6 @@
+{
+  "name": "مرجع الصيدلي",
+  "description": "مرجع المواد الفعالة الأساسية في الصيدلية لطالب الصيدلة",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
