@@ -17,7 +17,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.model.ActiveIngredient
 
 @Composable
@@ -52,23 +51,16 @@ fun IngredientCard(
             .clickable(onClick = onClick)
             .testTag("ingredient_card_${ingredient.id}"),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        // Flat cards avoid drawing hundreds of individual drop shadows while scrolling.
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Icon container
             Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .background(iconContainerColor),
+                modifier = Modifier.size(48.dp).clip(CircleShape).background(iconContainerColor),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -81,33 +73,25 @@ fun IngredientCard(
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            // Names & Category & Dosage Form
-            Column(
-                modifier = Modifier.weight(1f)
-            ) {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = ingredient.activeIngredientEn,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-
                 Spacer(modifier = Modifier.height(2.dp))
-
                 Text(
                     text = ingredient.activeIngredientAr,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
                 )
-
                 Spacer(modifier = Modifier.height(4.dp))
-
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // Category Badge
                     Surface(
                         shape = RoundedCornerShape(6.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant
@@ -119,8 +103,6 @@ fun IngredientCard(
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                         )
                     }
-
-                    // Dosage Form Badge (الشكل الصيدلاني)
                     ingredient.dosageForms.firstOrNull()?.let { shape ->
                         Surface(
                             shape = RoundedCornerShape(6.dp),
@@ -138,13 +120,9 @@ fun IngredientCard(
             }
 
             Spacer(modifier = Modifier.width(8.dp))
-
-            // Mastered Toggle Button
             IconButton(
                 onClick = onToggleMastered,
-                modifier = Modifier
-                    .size(40.dp)
-                    .testTag("master_button_${ingredient.id}")
+                modifier = Modifier.size(40.dp).testTag("master_button_${ingredient.id}")
             ) {
                 Icon(
                     imageVector = if (isMastered) Icons.Filled.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
