@@ -326,21 +326,66 @@ fun HomeScreen(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
 
-                            // Horizontal Batch Chips (Group 1 to Group 14)
-                            LazyRow(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                items(batches.indices.toList()) { idx ->
-                                    val startId = idx * 25 + 1
-                                    val endId = minOf((idx + 1) * 25, totalCount)
-                                    FilterChip(
-                                        selected = selectedBatchIndex == idx,
-                                        onClick = { viewModel.setSelectedBatchIndex(idx) },
-                                        label = { Text("المجموعة ${idx + 1} ($startId-$endId)") }
+                            // Select exactly one 25-item range at a time.
+                            var batchMenuExpanded by remember { mutableStateOf(false) }
+                            val selectedBatch = batches.getOrNull(selectedBatchIndex).orEmpty()
+                            val selectedStartId = selectedBatch.firstOrNull()?.id ?: 0
+                            val selectedEndId = selectedBatch.lastOrNull()?.id ?: 0
+
+                            Box(modifier = Modifier.fillMaxWidth()) {
+                                OutlinedButton(
+                                    onClick = { batchMenuExpanded = true },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        text = if (selectedBatch.isNotEmpty()) {
+                                            "المجموعة ${selectedBatchIndex + 1}: من $selectedStartId إلى $selectedEndId"
+                                        } else {
+                                            "اختر مجموعة من 25 مادة"
+                                        }
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Icon(
+                                        imageVector = Icons.Default.ArrowDropDown,
+                                        contentDescription = "اختيار المجموعة"
                                     )
                                 }
+
+                                DropdownMenu(
+                                    expanded = batchMenuExpanded,
+                                    onDismissRequest = { batchMenuExpanded = false },
+                                    modifier = Modifier.heightIn(max = 320.dp)
+                                ) {
+                                    batches.forEachIndexed { idx, batch ->
+                                        val startId = batch.firstOrNull()?.id ?: 0
+                                        val endId = batch.lastOrNull()?.id ?: 0
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text("من $startId إلى $endId (${batch.size} مادة)")
+                                            },
+                                            onClick = {
+                                                viewModel.setSelectedBatchIndex(idx)
+                                                batchMenuExpanded = false
+                                            },
+                                            leadingIcon = {
+                                                if (selectedBatchIndex == idx) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.Check,
+                                                        contentDescription = "المجموعة المختارة"
+                                                    )
+                                                }
+                                            }
+                                        )
+                                    }
+                                }
                             }
+
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = "يعرض الآن ${selectedBatch.size} مادة فقط من أصل $totalCount",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
 
