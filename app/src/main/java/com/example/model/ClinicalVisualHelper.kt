@@ -14,44 +14,44 @@ object ClinicalVisualHelper {
     fun getVisualInfo(category: String): ClinicalVisualInfo {
         return when {
             category.contains("مسكنات") || category.contains("حرارة") -> ClinicalVisualInfo(
-                bodySystemName = "الجهاز العصبي والعضلي",
+                bodySystemName = "مضادات الالتهاب ومسكنات الألم (NSAIDs & Analgesics)",
                 bodySystemIcon = Icons.Default.Psychology,
-                mnemonicTag = "مفتاح الربط: تخفيف الألم، إيقاف إشارات الألم العصبية وخفض حرارة الجسم"
+                mnemonicTag = "آلية العمل: تثبيط إنزيمات أكسدة السيكلووكسيجيناز (COX) وتقليل تصنيع البروستاغلاندينات المسؤولة عن الألم والالتهاب."
             )
             category.contains("المضادات") || category.contains("العدوى") -> ClinicalVisualInfo(
-                bodySystemName = "محاربة الجراثيم والميكروبات",
+                bodySystemName = "مضادات العدوى ومضادات الميكروبات (Anti-infectives)",
                 bodySystemIcon = Icons.Default.BugReport,
-                mnemonicTag = "مفتاح الربط: تدمير جدار الخلية البكتيرية أو تثبيط تكاثرها"
+                mnemonicTag = "آلية العمل: تعطيل تخليق جدار الخلية البكتيرية أو تثبيط تخليق البروتينات الحيوية الخاصة بالجراثيم والفطريات."
             )
             category.contains("الهضمي") -> ClinicalVisualInfo(
-                bodySystemName = "الجهاز الهضمي والمعوي",
+                bodySystemName = "أدوية الجهاز الهضمي (Gastrointestinal Agents)",
                 bodySystemIcon = Icons.Default.Kitchen,
-                mnemonicTag = "مفتاح الربط: تعديل حموضة المعدة، حماية الجدار المخاطي وتنظيم الحركة"
+                mnemonicTag = "آلية العمل: تثبيط مضخة البروتون الهيدروجينية، تعديل حموضة المعدة، وتعديل حركية الأمعاء."
             )
             category.contains("التنفسي") || category.contains("التحسس") -> ClinicalVisualInfo(
-                bodySystemName = "الجهاز التنفسي والقصبات",
+                bodySystemName = "أدوية الجهاز التنفسي ومضادات الهيستامين (Respiratory & Antihistamines)",
                 bodySystemIcon = Icons.Default.Air,
-                mnemonicTag = "مفتاح الربط: استرخاء عضلات القصبات، فتح المجاري الهوائية وإيقاف الهيستامين"
+                mnemonicTag = "آلية العمل: تحفيز مستقبلات بيتا-2 لتوسيع القصبات، أو غلق مستقبلات الهيستامين H1 لمنع الاستجابة التحسسية."
             )
             category.contains("القلب") || category.contains("الضغط") || category.contains("الدهون") -> ClinicalVisualInfo(
-                bodySystemName = "القلب والأوعية الدموية",
+                bodySystemName = "أدوية القلب والأوعية والدهون (Cardiovascular & Statins)",
                 bodySystemIcon = Icons.Default.Favorite,
-                mnemonicTag = "مفتاح الربط: توسيع الأوعية، تقليل العبء على عضلة القلب وخفض الشحوم"
+                mnemonicTag = "آلية العمل: حجب قنوات الكالسيوم، تثبيط إنزيم HMG-CoA reductase لخفض الكولسترول، أو منع تأثير الأنجيوتنسين."
             )
             category.contains("السكري") || category.contains("الغدد") -> ClinicalVisualInfo(
-                bodySystemName = "الغدد الصم وتوازن الأيض",
+                bodySystemName = "أدوية الغدد الصم والسكري (Endocrine & Antidiabetics)",
                 bodySystemIcon = Icons.Default.WaterDrop,
-                mnemonicTag = "مفتاح الربط: تحفيز الإنسولين، طرح الجلوكوز الزائد وتنظيم هرمونات الجسم"
+                mnemonicTag = "آلية العمل: تحفيز إفراز الإنسولين، زيادة حساسية الخلايا للإنسولين، أو تثبيط إعادة امتصاص الجلوكوز كلوياً."
             )
             category.contains("الجلدية") -> ClinicalVisualInfo(
-                bodySystemName = "الجلد والأنسجة الخارجية",
+                bodySystemName = "العوامل الجلدية والموضعية (Topical & Dermatological)",
                 bodySystemIcon = Icons.Default.Spa,
-                mnemonicTag = "مفتاح الربط: تثبيط الاستجابة المناعية الموضعية والقضاء على الفطريات"
+                mnemonicTag = "آلية العمل: تقليل الالتهاب الموضعي عبر الكورتيزون الموضعي، أو القضاء على الأغشية الخلوية للفطريات."
             )
             else -> ClinicalVisualInfo(
-                bodySystemName = "الفيتامينات والمغذيات الحيوية",
+                bodySystemName = "المكملات الغذائية والفيتامينات (Vitamins & Supplements)",
                 bodySystemIcon = Icons.Default.EnergySavingsLeaf,
-                mnemonicTag = "مفتاح الربط: دعم الإنزيمات الحيوية، تعزيز المناعة وبناء الخلايا"
+                mnemonicTag = "آلية العمل: تعويض النقص الحيوي، دعم التفاعلات الإنزيمية الخلوية، وتقوية المناعة."
             )
         }
     }

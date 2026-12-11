@@ -25,6 +25,21 @@ class PharmaViewModel(application: Application) : AndroidViewModel(application) 
     private val _isDailyPlanMode = MutableStateFlow(false)
     val isDailyPlanMode: StateFlow<Boolean> = _isDailyPlanMode.asStateFlow()
 
+    private val _dailyStudyCount = MutableStateFlow(2) // default 2 items per day
+    val dailyStudyCount: StateFlow<Int> = _dailyStudyCount.asStateFlow()
+
+    private val _isBatchReviewMode = MutableStateFlow(false)
+    val isBatchReviewMode: StateFlow<Boolean> = _isBatchReviewMode.asStateFlow()
+
+    private val _selectedBatchIndex = MutableStateFlow(0)
+    val selectedBatchIndex: StateFlow<Int> = _selectedBatchIndex.asStateFlow()
+
+    private val _isRandomQuizMode = MutableStateFlow(false)
+    val isRandomQuizMode: StateFlow<Boolean> = _isRandomQuizMode.asStateFlow()
+
+    private val _randomQuizItems = MutableStateFlow<List<ActiveIngredient>>(emptyList())
+    val randomQuizItems: StateFlow<List<ActiveIngredient>> = _randomQuizItems.asStateFlow()
+
     private val _currentStudyDay = MutableStateFlow(prefsManager.getCurrentStudyDay())
     val currentStudyDay: StateFlow<Int> = _currentStudyDay.asStateFlow()
 
@@ -34,28 +49,69 @@ class PharmaViewModel(application: Application) : AndroidViewModel(application) 
     val allIngredients: List<ActiveIngredient> = PharmaRepository.ingredients
     val categories: List<String> = PharmaRepository.categories
 
+    // Split 350 items into batches of 25 items each (14 batches total)
+    val batches: List<List<ActiveIngredient>> = allIngredients.chunked(25)
+
     fun setSearchQuery(query: String) {
         _searchQuery.value = query
     }
 
     fun setSelectedCategory(category: String?) {
         _selectedCategory.value = category
+        resetModes()
     }
 
     fun setFilterMode(mode: FilterMode) {
         _filterMode.value = mode
-        if (_isDailyPlanMode.value) {
-            _isDailyPlanMode.value = false
-        }
+        resetModes()
     }
 
     fun setDailyPlanMode(enabled: Boolean) {
         _isDailyPlanMode.value = enabled
+        if (enabled) {
+            _isBatchReviewMode.value = false
+            _isRandomQuizMode.value = false
+        }
     }
 
-    fun advanceStudyDay(total: Int) {
+    fun setDailyStudyCount(count: Int) {
+        _dailyStudyCount.value = count
+    }
+
+    fun setBatchReviewMode(enabled: Boolean, batchIndex: Int = 0) {
+        _isBatchReviewMode.value = enabled
+        _selectedBatchIndex.value = batchIndex
+        if (enabled) {
+            _isDailyPlanMode.value = false
+            _isRandomQuizMode.value = false
+        }
+    }
+
+    fun setSelectedBatchIndex(index: Int) {
+        _selectedBatchIndex.value = index.coerceIn(0, batches.size - 1)
+    }
+
+    fun startRandomQuiz() {
+        _randomQuizItems.value = allIngredients.shuffled().take(12) // 10 to 15 items (12 items)
+        _isRandomQuizMode.value = true
+        _isDailyPlanMode.value = false
+        _isBatchReviewMode.value = false
+    }
+
+    fun exitRandomQuiz() {
+        _isRandomQuizMode.value = false
+    }
+
+    private fun resetModes() {
+        _isDailyPlanMode.value = false
+        _isBatchReviewMode.value = false
+        _isRandomQuizMode.value = false
+    }
+
+    fun advanceStudyProgress() {
+        val count = _dailyStudyCount.value
         _currentStudyDay.update { current ->
-            val next = if (current < total) current + 1 else 1
+            val next = if (current + count <= allIngredients.size) current + count else 1
             prefsManager.saveCurrentStudyDay(next)
             next
         }
@@ -79,26 +135,35 @@ class PharmaViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    // Today's assigned drug based on current study day (1-indexed day maps to id or index)
     val todaysDrug: ActiveIngredient?
         get() {
             val day = _currentStudyDay.value
             return allIngredients.getOrNull((day - 1) % allIngredients.size)
         }
 
-    // Cumulative review list (all drugs from Day 1 up to current day for spaced repetition review)
-    val reviewList: List<ActiveIngredient>
+    val dailyStudyItems: List<ActiveIngredient>
         get() {
             val day = _currentStudyDay.value
-            // Include up to current day items for cumulative review
-            val count = day.coerceIn(1, allIngredients.size)
-            return allIngredients.take(count)
+            val count = _dailyStudyCount.value
+            val list = mutableListOf<ActiveIngredient>()
+            for (i in 0 until count) {
+                val index = (day - 1 + i) % allIngredients.size
+                list.add(allIngredients[index])
+            }
+            return list
         }
 
     val filteredIngredients: List<ActiveIngredient>
         get() {
+            if (_isRandomQuizMode.value) {
+                return _randomQuizItems.value
+            }
+            if (_isBatchReviewMode.value) {
+                val bIdx = _selectedBatchIndex.value
+                return batches.getOrNull(bIdx) ?: emptyList()
+            }
             if (_isDailyPlanMode.value) {
-                return reviewList
+                return dailyStudyItems
             }
 
             val query = _searchQuery.value.trim().lowercase()

@@ -172,7 +172,7 @@ fun DetailScreen(
 
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "نظام الجسم المستهدف: ${visualInfo.bodySystemName}",
+                            text = "الفئة الدوائية وآلية العمل: ${visualInfo.bodySystemName}",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary

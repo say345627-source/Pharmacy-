@@ -12,9 +12,9 @@ object PharmaRepository {
         "أدوية السكري والغدد",
         "الأدوية الجلدية والموضعية",
         "الفيتامينات والمعادن"
-    )
+    ) + PharmaRepositoryPart2.extraCategories + PharmaRepositoryPart3.extraCategoriesPart3
 
-    val ingredients = listOf(
+    val originalIngredients = listOf(
         // ==========================================
         // 1. المسكنات وخافضات الحرارة ومضادات الالتهاب (1-15)
         // ==========================================
@@ -185,7 +185,7 @@ object PharmaRepository {
         ActiveIngredient(
             id = 17,
             activeIngredientEn = "Amoxicillin + Clavulanic Acid",
-            activeIngredientAr = "أموكسيسيلين + حافض الكلافولانيك (أوغمنتين)",
+            activeIngredientAr = "أموكسيسيلين + حامض الكلافولانيك (أوغمنتين)",
             category = "المضادات الحيوية ومضادات العدوى",
             dosageForms = listOf("أقراص", "معلق فموي", "حقن وريدية"),
             iconType = "tablet",
@@ -230,7 +230,7 @@ object PharmaRepository {
             dosageForms = listOf("كبسولات", "أقراص"),
             iconType = "capsule",
             primaryUse = "مضاد حيوي تيتراسايكلين لعلاج حب الشباب وإنتانات التنفس.",
-            practicalNote = "لا يُعطى للأطفال دون 8 سنوات والحوامل لتصبغ الأسنان؛ يُخذ مع كوب ماء كبير جشوساً."
+            practicalNote = "لا يُعطى للأطفال دون 8 سنوات والحوامل لتصبغ الأسنان؛ يُخذ مع كوب ماء كبير."
         ),
         ActiveIngredient(
             id = 22,
@@ -270,7 +270,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص", "شراب", "حقن وريدية", "تحاميل مهبلية"),
             iconType = "tablet",
             primaryUse = "مضاد جراثيم لاهوائية وطفيليات الأمعاء.",
-            practicalNote = "يُمنع منعاً باتاً تناول الكحول خلال العلاج وخلال 48 ساعة من انتهائه لحدوث تأثير ديزولفيرام."
+            practicalNote = "يُمنع منعاً باتاً تناول الكحول خلال العلاج وخلال 48 ساعة من انتهائه."
         ),
         ActiveIngredient(
             id = 26,
@@ -295,12 +295,12 @@ object PharmaRepository {
         ActiveIngredient(
             id = 28,
             activeIngredientEn = "Clindamycin",
-            activeIngredientAr = "كليندامايцин",
+            activeIngredientAr = "كليندامايسين",
             category = "المضادات الحيوية ومضادات العدوى",
             dosageForms = listOf("كبسولات", "جل موضعي", "حقن"),
             iconType = "capsule",
             primaryUse = "مضاد حيوي للإنتانات اللاهوائية والتهابات الأسنان والعظام.",
-            practicalNote = "يحذر من خطر التهاب القولون الغشائي الكاذب المرتبط بالصادات؛ راقب الإسهال الشديد."
+            practicalNote = "يحذر من خطر التهاب القولون الغشائي الكاذب؛ راقب الإسهال الشديد."
         ),
         ActiveIngredient(
             id = 29,
@@ -319,7 +319,7 @@ object PharmaRepository {
             category = "المضادات الحيوية ومضادات العدوى",
             dosageForms = listOf("كبسولات", "شراب", "حقن وريدية"),
             iconType = "capsule",
-            primaryUse = "مضاد فطريات جهازي وموضعي (للكانديدا والفطريات الجلدية).",
+            primaryUse = "مضاد فطري جهازي وموضعي (للكانديدا والفطريات الجلدية).",
             practicalNote = "جرعة واحدة وحيدة غالباً تكفي لالتهابات الفطريات المهبلية."
         ),
         ActiveIngredient(
@@ -370,7 +370,7 @@ object PharmaRepository {
             dosageForms = listOf("أكياس فوارة"),
             iconType = "tablet",
             primaryUse = "مضاد بكتيري وحيد الجرعة لإنتانات المسالك البولية غير المعقدة.",
-            practicalNote = "يُذاب محتوى الكيس في نصف كوب ماء ويُشرب ليلاً على معدة فارغة بعد إفراغ المثانة."
+            practicalNote = "يُذاب محتوى الكيس في نصف كوب ماء ويُشرب ليلاً على معدة فارغة."
         ),
 
         // ==========================================
@@ -408,7 +408,7 @@ object PharmaRepository {
         ),
         ActiveIngredient(
             id = 39,
-            activeIngredientEn = "Ranitidine (Historical / Famotidine)",
+            activeIngredientEn = "Famotidine",
             activeIngredientAr = "فاموتيدين (مضاد مستقبلات H2)",
             category = "أدوية الجهاز الهضمي",
             dosageForms = listOf("أقراص"),
@@ -424,7 +424,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص", "شراب", "حقن عضلية/وريدية"),
             iconType = "tablet",
             primaryUse = "مضاد إقياء ومنشط لحركة الجهاز الهضمي العلوي.",
-            practicalNote = "قد يسبب أعراضاً خارج هرمية (تشنجات وجهية وحركات لاإرادية) خصوصاً عند الأطفال والشباب."
+            practicalNote = "قد يسبب أعراضاً خارج هرمية خصوصاً عند الأطفال والشباب."
         ),
         ActiveIngredient(
             id = 41,
@@ -444,7 +444,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص", "معلق فموي"),
             iconType = "tablet",
             primaryUse = "مضاد إقياء ومنظم لحركة المعدة لا يعبر الحاجز الدماغي بسهولة.",
-            practicalNote = "يُنصح بالحذر مع مرضى القلب لاحتمال تأثيره على نظم القلب (QT prolongation)."
+            practicalNote = "يُنصح بالحذر مع مرضى القلب لاحتمال تأثيره على نظم القلب."
         ),
         ActiveIngredient(
             id = 43,
@@ -524,7 +524,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص للمضغ", "قطرات", "كبسولات"),
             iconType = "drops",
             primaryUse = "مضاد للغازات والانتفاخ عبر تكسير فقاعات الهواء.",
-            practicalNote = "آمن جداً حتى للرضع (على شكل قطرات)؛ يؤخذ بعد الوجبات."
+            practicalNote = "آمن جداً حتى للرضع؛ يؤخذ بعد الوجبات."
         ),
         ActiveIngredient(
             id = 51,
@@ -564,7 +564,7 @@ object PharmaRepository {
             dosageForms = listOf("شراب معلق", "أقراص للمضغ"),
             iconType = "syrup",
             primaryUse = "معادل سريع لحموضة المعدة وحرقة الفؤاد.",
-            practicalNote = "الألومنيوم يسبب إمساكاً والمغنيسيوم يسبب إسهالاً (لذا غُلما يُكْمَلا معاً)."
+            practicalNote = "الألومنيوم يسبب إمساكاً والمغنيسيوم يسبب إسهالاً."
         ),
         ActiveIngredient(
             id = 55,
@@ -574,7 +574,7 @@ object PharmaRepository {
             dosageForms = listOf("كبسولات معوية"),
             iconType = "capsule",
             primaryUse = "تعويض إنزيمات البنكرياس الهاضمة لسوء الهضم والتهاب البنكرياس المزمن.",
-            practicalNote = "تُבלع الكبسولات كاملة مع أو مباشرة بعد الوجبات الغذائية."
+            practicalNote = "تُبلع الكبسولات كاملة مع أو مباشرة بعد الوجبات الغذائية."
         ),
 
         // ==========================================
@@ -588,7 +588,7 @@ object PharmaRepository {
             dosageForms = listOf("بخاخ استنشاق (MDI)", "محلول للإبنشاق", "شراب", "أقراص"),
             iconType = "inhaler",
             primaryUse = "موسع قصبات سريع الإسعاف لنوبات الربو وضيق التنفس.",
-            practicalNote = "الاستخدام المفرط (> 4 مرات يومياً) يدل على عدم السيطرة على الربو ويستدعي مراجعة الطبيب."
+            practicalNote = "الاستخدام المفرط (> 4 مرات يومياً) يدل على عدم السيطرة على الربو."
         ),
         ActiveIngredient(
             id = 57,
@@ -598,7 +598,7 @@ object PharmaRepository {
             dosageForms = listOf("بخاخ استنشاقي", "محلول للنبولايزر", "بخاخ أنفي"),
             iconType = "inhaler",
             primaryUse = "كورتيكوستيرويد استنشاقي مضاد للالتهاب الوقائي للربو والتحسس.",
-            practicalNote = "يجب مضمضة الفم بالماء وبتصريفه بعد كل استخدام استنشاقي لمنع حدوث القلاع الفموي."
+            practicalNote = "يجب مضمضة الفم بالماء وبتصريفه بعد كل استخدام استنشاقي لمنع القلاع."
         ),
         ActiveIngredient(
             id = 58,
@@ -628,7 +628,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص", "شراب"),
             iconType = "tablet",
             primaryUse = "مضاد هيستامين جيل ثانٍ لحساسية الأنف والجلد (الرتيكاريا).",
-            practicalNote = "أقل تسبيباً للنعاس مقارنة بالجيل الأول، لكنه قد يسبب نعاساً خفيفاً لدى بعض الأشخاص."
+            practicalNote = "أقل تسبيباً للنعاس مقارنة بالجيل الأول، لكنه قد يسبب نعاساً خفيفاً."
         ),
         ActiveIngredient(
             id = 61,
@@ -663,7 +663,7 @@ object PharmaRepository {
         ActiveIngredient(
             id = 64,
             activeIngredientEn = "Chlorphenamine Maleate",
-            activeIngredientAr = "كلورفينامين مالييت (تشلورفينيرامين)",
+            activeIngredientAr = "كلورفينامين مالييت",
             category = "أدوية الجهاز التنفسي والتحسس",
             dosageForms = listOf("أقراص", "شراب", "حقن"),
             iconType = "tablet",
@@ -677,7 +677,7 @@ object PharmaRepository {
             category = "أدوية الجهاز التنفسي والتحسس",
             dosageForms = listOf("شراب", "أقراص مص"),
             iconType = "syrup",
-            primaryUse = "ماد مسكن للسعال الجاف غير المنتج للبلغم.",
+            primaryUse = "مادة مسكن للسعال الجاف غير المنتج للبلغم.",
             practicalNote = "لا يستخدم للسعال المنتج للبلغم لئلا يتراكم المخاط في القصبات."
         ),
         ActiveIngredient(
@@ -708,7 +708,7 @@ object PharmaRepository {
             dosageForms = listOf("شراب", "أقراص"),
             iconType = "syrup",
             primaryUse = "طارد ومميع للبلغم المخاطي اللزج.",
-            practicalNote = "يزيد إفراز المخاط الرقيق في الأيام الأولى لذا قد يلاحظ المريض زيادة السعال المؤقتة."
+            practicalNote = "يزيد إفراز المخاط الرقيق في الأيام الأولى لذا قد يلاحظ المريض زيادة السعال."
         ),
         ActiveIngredient(
             id = 69,
@@ -718,7 +718,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص", "شراب مركب"),
             iconType = "tablet",
             primaryUse = "مقبض للأوعية الدموية ومزيل للاحتقان الأنفي والجيوب.",
-            practicalNote = "يرفع ضغط الدم ومعدل ضربات القلب؛ يمنع لمريض ارتفاع الضغط الشديد والسكري غير المنضبط."
+            practicalNote = "يرفع ضغط الدم ومعدل ضربات القلب؛ يمنع لمريض ارتفاع الضغط الشديد."
         ),
         ActiveIngredient(
             id = 70,
@@ -728,7 +728,7 @@ object PharmaRepository {
             dosageForms = listOf("قطرات/بخاخ أنفي"),
             iconType = "drops",
             primaryUse = "مزيل احتقان أنفي موضعي سريع النتيجة للرشح والجيوب.",
-            practicalNote = "لا تزيد مدة الاستخدام عن 5 أيام متتالية تفادياً لحدوث الاحتقان الارتدادي (Rhinitis Medicamentosa)."
+            practicalNote = "لا تزيد مدة الاستخدام عن 5 أيام تفادياً لحدوث الاحتقان الارتدادي."
         ),
         ActiveIngredient(
             id = 71,
@@ -738,14 +738,14 @@ object PharmaRepository {
             dosageForms = listOf("بخاخ استنشاق", "محلول نبولايزر"),
             iconType = "inhaler",
             primaryUse = "موسع قصبات مضاد للكولين للربو ومرض الانسداد الرئوي المزمن (COPD).",
-            practicalNote = "تجنب وصول الرذاذ للعينين لأنه يسبب اتساع حدقة العين وزيادة ضغط العين لدى مرضى الجلوكوما."
+            practicalNote = "تجنب وصول الرذاذ للعينين لأنه يسبب اتساع حدقة العين لدى مرضى الجلوكوما."
         ),
         ActiveIngredient(
             id = 72,
             activeIngredientEn = "Tiotropium",
             activeIngredientAr = "تيوتروبيوم",
             category = "أدوية الجهاز التنفسي والتحسس",
-            dosageForms = listOf("كפסولات استنشاق جافة (HandiHaler)"),
+            dosageForms = listOf("كبسولات استنشاق جافة"),
             iconType = "inhaler",
             primaryUse = "موسع قصبات مديد المفعول (مرة يومياً) لـ COPD.",
             practicalNote = "الكبسولات توضع في الجهاز المخصص وتثقب ولا تُبلع فموياً أبداً."
@@ -778,7 +778,7 @@ object PharmaRepository {
             dosageForms = listOf("بخاخ أنفي"),
             iconType = "drops",
             primaryUse = "مزيل احتقان أنفي مديد المفعول (حتى 12 ساعة).",
-            practicalNote = "كغيره من مضيق الأوعية الموضعية، لا يستخدم أكثر من 5 أيام لتجنب الاعتماد واحتقان الأنف الارتدادي."
+            practicalNote = "لا يستخدم أكثر من 5 أيام لتجنب الاعتماد واحتقان الأنف الارتدادي."
         ),
 
         // ==========================================
@@ -802,7 +802,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
             primaryUse = "مثبط إنزيم تحويل الأنجيوتنسين (ACE inhibitor) للضغط وقصور القلب.",
-            practicalNote = "يسبب سعالاً جافاً مزعجاً لدى نسبة من المرضى يستدعي استبداله بمضاد مستقبلات ARB."
+            practicalNote = "يسبب سعالاً جافاً مزعجاً لدى نسبة من المرضى يستدعي استبداله بمضاد ARB."
         ),
         ActiveIngredient(
             id = 78,
@@ -812,7 +812,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
             primaryUse = "مضاد مستقبلات الأنجيوتنسين (ARB) لارتفاع الضغط وحماية الكلى لمرضى السكري.",
-            practicalNote = "لا يسبب السعال الجاف المرافق للـ ACE inhibitors؛ يمنع في الحمل تماماً."
+            practicalNote = "لا يسبب السعال الجاف المرافق للـ ACE؛ يمنع في الحمل تماماً."
         ),
         ActiveIngredient(
             id = 79,
@@ -822,7 +822,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
             primaryUse = "خافض لكولسترول الدم والدهون الثلاثية (من عائلة الستاتين).",
-            practicalNote = "يُؤخذ غالباً ليلاً لأن تصنيع الكبد للكولسترول يكون أقصى ما يمكن ليلاً؛ راقب آلام العضلات."
+            practicalNote = "يُؤخذ غالباً ليلاً لأن تصنيع الكبد للكولسترول يكون أقصى ما يمكن ليلاً."
         ),
         ActiveIngredient(
             id = 80,
@@ -832,7 +832,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
             primaryUse = "ستاتين فائق الفعالية لخفض الكولسترول وحماية شرايين القلب.",
-            practicalNote = "أكثر قوة من الأتورفاستاتين بجرعات أصغر؛ يؤخذ في أي وقت بغض النظر عن الوجبات."
+            practicalNote = "أكثر قوة من الأتورفاستاتين بجرعات أصغر؛ يؤخذ في أي وقت."
         ),
         ActiveIngredient(
             id = 81,
@@ -842,7 +842,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
             primaryUse = "حاجب بيتا انتقائي لارتفاع الضغط وقصور القلب وتسارع النبض.",
-            practicalNote = "لا يُوقف فجأة أبداً بل يُسحب تدريجياً لئلا يحدث ارتفاع ارتدادي حاد للضغط وتسارع ضربات القلب."
+            practicalNote = "لا يُوقف فجأة أبداً بل يُسحب تدريجياً لمنع ارتفاع الضغط الارتدادي."
         ),
         ActiveIngredient(
             id = 82,
@@ -852,7 +852,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص عادية", "أقراص ممتدة المفعول"),
             iconType = "tablet",
             primaryUse = "حاجب بيتا لارتفاع الضغط وأمراض الشريان التاجي.",
-            practicalNote = "الأقراص الممتدة المفعول تؤخذ صباحاً مع الطعام وتُבלع كاملة."
+            practicalNote = "الأقراص الممتدة المفعول تؤخذ صباحاً مع الطعام وتُبلع كاملة."
         ),
         ActiveIngredient(
             id = 83,
@@ -862,7 +862,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
             primaryUse = "مانع لتجمع الصفائح الدموية لمنع الجلطات والجلطات القلبية والدماغية.",
-            practicalNote = "يُوقف قبل العمليات الجراحية الكبرى بحوالي 5 إلى 7 أيام بعد استشارة الطبيب."
+            practicalNote = "يُوقف قبل العمليات الجراحية الكبرى بحوالي 5 إلى 7 أيام."
         ),
         ActiveIngredient(
             id = 84,
@@ -872,7 +872,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص", "حقن وريدية/عضلية"),
             iconType = "tablet",
             primaryUse = "مدر بول عروي قوي لتورم الوذمات وقصور القلب وارتفاع الضغط المقاوم.",
-            practicalNote = "يسبب طرح البوتاسيوم بكثافة لذا قد يتطلب تعويض بوتاسيوم أو مراقبته."
+            practicalNote = "يسبب طرح البوتاسيوم بكثافة لذا قد يتطلب تعويض بوتاسيوم."
         ),
         ActiveIngredient(
             id = 85,
@@ -882,7 +882,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
             primaryUse = "مدر بول ثيازايدي لارتفاع ضغط الدم والوذمات البسيطة.",
-            practicalNote = "يُؤخذ صباحاً لتجنب استيقاظ المريض ليلاً للتبول؛ قد يرفع حمض البول والسكري قليلاً."
+            practicalNote = "يُؤخذ صباحاً لتجنب الاستيقاظ ليلاً للتبول."
         ),
         ActiveIngredient(
             id = 86,
@@ -891,8 +891,8 @@ object PharmaRepository {
             category = "أدوية القلب والضغط والدهون",
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
-            primaryUse = "مدر بول حافظ للبوتاسيوم، لعلاج قصور القلب وتليف الكبد وحب الشباب الهرموني.",
-            practicalNote = "يحذر من تناول مكملات البوتاسيوم معه لخطورة فرط بوتاسيوم الدم القاتل."
+            primaryUse = "مدر بول حافظ للبوتاسيوم، لعلاج قصور القلب وتليف الكبد وحب الشباب.",
+            practicalNote = "يحذر من تناول مكملات البوتاسيوم معه لخطورة فرط بوتاسيوم الدم."
         ),
         ActiveIngredient(
             id = 87,
@@ -912,7 +912,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص", "كبسولات"),
             iconType = "capsule",
             primaryUse = "مثبط ACE لحماية القلب وضغط الدم.",
-            practicalNote = "أول جرعة يُفضل أخذها قبل النوم تفادياً لحدوث هبوط ضغط انتصابي مفاجئ."
+            practicalNote = "أول جرعة يُفضل أخذها قبل النوم تفادياً لهبوط الضغط الانتصابي."
         ),
         ActiveIngredient(
             id = 89,
@@ -922,24 +922,24 @@ object PharmaRepository {
             dosageForms = listOf("أقراص", "شراب", "حقن"),
             iconType = "tablet",
             primaryUse = "تقوية تقلص عضلة القلب وتنظيم الرجفان الأذيني.",
-            practicalNote = "له هامش أمان ضيق جداً؛ راقب علامات التسمم (غثيان، رؤية صفراء، تباطؤ نبض)."
+            practicalNote = "له هامش أمان ضيق جداً؛ راقب علامات التسمم."
         ),
         ActiveIngredient(
             id = 90,
             activeIngredientEn = "Nitroglycerin",
             activeIngredientAr = "نيتروجليسرين",
             category = "أدوية القلب والضغط والدهون",
-            dosageForms = listOf("أقراص تحت اللسان", "بخاخ تحت اللسان", "لصقات جلدية"),
+            dosageForms = listOf("أقراص تحت اللسان", "بخاخ", "لصقات"),
             iconType = "tablet",
             primaryUse = "إسعاف نوبات الذبحة الصدرية وتوسيع الأوعية الإكليلية.",
-            practicalNote = "الأقراص تحت اللسان لا تُבלع بل تترك لتذوب؛ تحذير صارم من أخذه مع أدوية ضعف الانتصاب (مثل سيلدينافيل)."
+            practicalNote = "يمنع أخذه منعاً باتاً مع أدوية ضعف الانتصاب (سيلدينافيل)."
         ),
         ActiveIngredient(
             id = 91,
             activeIngredientEn = "Isosorbide Dinitrate",
             activeIngredientAr = "إيزوسوربايد دينيترات",
             category = "أدوية القلب والضغط والدهون",
-            dosageForms = listOf("أقراص تحت اللسان", "أقراص فموية عادية"),
+            dosageForms = listOf("أقراص تحت اللسان", "أقراص عادية"),
             iconType = "tablet",
             primaryUse = "وقاية وعلاج الذبحة الصدرية وقصور القلب.",
             practicalNote = "يسبب صداعاً وعائيًّا شائعاً في بداية العلاج يزول بالاستمرار."
@@ -951,8 +951,8 @@ object PharmaRepository {
             category = "أدوية القلب والضغط والدهون",
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
-            primaryUse = "مضاد تخثر فموي (مُميع دم) للوقاية من الجلطات والانسداد الرئوي.",
-            practicalNote = "يتطلب مراقبة دورية لفحص سيولة الدم (INR) وتجنب الأغذية الغنية بفيتامين K (الخضار الورقية الداكنة)."
+            primaryUse = "مضاد تخثر فموي (مُميع دم) للوقاية من الجلطات.",
+            practicalNote = "يتطلب مراقبة دورية لـ INR وتجنب الإكثار من الأغذية الغنية بفيتامين K."
         ),
         ActiveIngredient(
             id = 93,
@@ -961,8 +961,8 @@ object PharmaRepository {
             category = "أدوية القلب والضغط والدهون",
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
-            primaryUse = "مضاد تخثر فموي مباشر (DOAC) للجلطات بدون الحاجة لفحص INR دوري.",
-            practicalNote = "يُؤخذ مع وجبة الطعام الرئيسية (خاصة عيار 15 و 20 ملغ) لضمان الامتصاص الأمثل."
+            primaryUse = "مضاد تخثر فموي مباشر (DOAC) للجلطات بدون الحاجة لـ INR دوري.",
+            practicalNote = "يُؤخذ مع وجبة الطعام الرئيسية لضمان الامتصاص الأمثل."
         ),
         ActiveIngredient(
             id = 94,
@@ -972,7 +972,7 @@ object PharmaRepository {
             dosageForms = listOf("كبسولات", "أقراص"),
             iconType = "capsule",
             primaryUse = "خافض للدهون الثلاثية وزيادة شحوم الدم.",
-            practicalNote = "يؤخذ مع وجبة الطعام الرئيسية؛ يقلل خطر التهاب البنكرياس الناجم عن الدهون الثلاثية العالية."
+            practicalNote = "يؤخذ مع وجبة الطعام الرئيسية لتقليل خطر التهاب البنكرياس."
         ),
         ActiveIngredient(
             id = 95,
@@ -982,7 +982,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
             primaryUse = "خافض ضغط دم آمن ومفضل خلال فترة الحمل.",
-            practicalNote = "قد يسبب نعاساً وجفاف فم واكتئاباً خفيفاً عند الاستخدام طويل الأمد."
+            practicalNote = "قد يسبب نعاساً وجفاف فم واكتئاباً خفيفاً عند الاستخدام الطويل."
         ),
 
         // ==========================================
@@ -996,7 +996,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص عادية", "أقراص مديدة المفعول (XR)"),
             iconType = "tablet",
             primaryUse = "الخط العلاجي الأول للسكري من النوع الثاني لتقليل إنتاج الكبد للجلوكوز.",
-            practicalNote = "يؤخذ أثناء أو بعد الوجبة مباشرة لتقليل الاضطرابات الهضمية والغثيان؛ لا يسبب هبوط سكر بمفرده."
+            practicalNote = "يؤخذ أثناء أو بعد الوجبة مباشرة لتقليل الاضطرابات الهضمية."
         ),
         ActiveIngredient(
             id = 97,
@@ -1005,8 +1005,8 @@ object PharmaRepository {
             category = "أدوية السكري والغدد",
             dosageForms = listOf("أقراص", "أقراص ممتدة المفعول"),
             iconType = "tablet",
-            primaryUse = "محفز لإفراز الإنسولين من البنكرياس (سلفونيل يوريا) لعلاج السكري 2.",
-            practicalNote = "يُحذر من خطر حدوث هبوط سكر الدم (Hypoglycemia) إذا أهمل المريض وجبة طعام."
+            primaryUse = "محفز لإفراز الإنسولين من البنكرياس (سلفونيل يوريا).",
+            practicalNote = "يُحذر من خطر هبوط سكر الدم إذا أهمل المريض وجبة طعام."
         ),
         ActiveIngredient(
             id = 98,
@@ -1026,7 +1026,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
             primaryUse = "مثبط إنزيم DPP-4 لزيادة الإنسولين وخفض السكر بدون زيادة الوزن.",
-            practicalNote = "لا يسبب هبوط سكر الدم عند استخدامه بمفرده؛ وزن أقراصه آمن كلوياً."
+            practicalNote = "لا يسبب هبوط سكر الدم عند استخدامه بمفرده."
         ),
         ActiveIngredient(
             id = 100,
@@ -1035,8 +1035,8 @@ object PharmaRepository {
             category = "أدوية السكري والغدد",
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
-            primaryUse = "مثبط ناقل SGLT2 لطرح السكر الزائد عبر البول (مع فوائد قلبية وكلوية جبارة).",
-            practicalNote = "يشجع على شرب الماء بكثرة؛ قد يرفع خطر الالتهابات الفطرية التناسلية بسبب طرح السكر بالبول."
+            primaryUse = "مثبط ناقل SGLT2 لطرح السكر الزائد عبر البول (مع فوائد قلبية وكلوية).",
+            practicalNote = "يشجع على شرب الماء بكثرة؛ قد يرفع خطر الالتهابات الفطرية التناسلية."
         ),
         ActiveIngredient(
             id = 101,
@@ -1056,17 +1056,17 @@ object PharmaRepository {
             dosageForms = listOf("أقلام حقن", "فياضانات حقن"),
             iconType = "injection",
             primaryUse = "إنسولين قاعدي طويل المفعول (24 ساعة) للسيطرة على سكر الدم.",
-            practicalNote = "يُحقن تحت الجلد مرة واحدة يومياً في نفس الموعد تماماً؛ لا يُعطى في الوريد أبداً."
+            practicalNote = "يُحقن تحت الجلد مرة واحدة يومياً في نفس الموعد؛ لا يُعطى في الوريد."
         ),
         ActiveIngredient(
             id = 103,
-            activeIngredientEn = "Insulin Aspart / Lispro",
-            activeIngredientAr = "إنسولين أسبارت / ليسبرو (سريع المفعول)",
+            activeIngredientEn = "Insulin Aspart",
+            activeIngredientAr = "إنسولين أسبارت (سريع المفعول)",
             category = "أدوية السكري والغدد",
             dosageForms = listOf("أقلام حقن", "فياضانات"),
             iconType = "injection",
             primaryUse = "إنسولين سريع جداً يُحقن قبل الوجبات بـ 5-15 دقيقة.",
-            practicalNote = "يجب تناول وجبة الطعام مباشرة بعد الحقن بـ 15 دقيقة تفادياً لهبوط السكر."
+            practicalNote = "يجب تناول وجبة الطعام مباشرة بعد الحقن تفادياً لهبوط السكر."
         ),
         ActiveIngredient(
             id = 104,
@@ -1076,7 +1076,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
             primaryUse = "تعويض هرمون الغدة الدرقية في حالات قصورها.",
-            practicalNote = "يؤخذ صباحاً على معدة فارغة تماماً قبل الإفطار بساعة كاملة مع الماء حصراً، ويفصل عن الشاي والكالسيوم."
+            practicalNote = "يؤخذ صباحاً على معدة فارغة تماماً قبل الإفطار بساعة مع الماء."
         ),
         ActiveIngredient(
             id = 105,
@@ -1085,8 +1085,8 @@ object PharmaRepository {
             category = "أدوية السكري والغدد",
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
-            primaryUse = "مثبط لإنتاج هرمونات الغدة الدرقية في حالات فرط النشاط (الدراق المرعب).",
-            practicalNote = "يُحذر المريض من ضرورة مراجعة الطبيب فوراً عند حدوث التهاب حلق أو حمى (للكشف المبكر عن نقص المحببات)."
+            primaryUse = "مثبط لإنتاج هرمونات الغدة الدرقية في حالات فرط النشاط.",
+            practicalNote = "يُحذر المريض من مراجعة الطبيب فوراً عند حدوث التهاب حلق أو حمى."
         ),
 
         // ==========================================
@@ -1100,7 +1100,7 @@ object PharmaRepository {
             dosageForms = listOf("كريمة", "مرهم"),
             iconType = "cream",
             primaryUse = "كورتيكوستيرويد موضعي خفيف للحكة، الأكزيما، والتهابات الجلد التحسسية.",
-            practicalNote = "لا يُستخدم على الوجه لفترات طويلة أو تحت الضماد العازل لئلا يسبب ترقق الجلد."
+            practicalNote = "لا يُستخدم على الوجه لفترات طويلة أو تحت الضماد العازل."
         ),
         ActiveIngredient(
             id = 107,
@@ -1120,27 +1120,27 @@ object PharmaRepository {
             dosageForms = listOf("كريمة", "بودرة", "تحاميل مهبلية"),
             iconType = "cream",
             primaryUse = "مضاد فطري موضعي للفطريات الجلدية (سعفة القدم، المبيضات).",
-            practicalNote = "يُستمر في دهنه لمدة أسبوعين بعد اختفاء الأعراض تماماً لمنع النكس."
+            practicalNote = "يُستمر في دهنه لمدة أسبوعين بعد اختفاء الأعراض تماماً."
         ),
         ActiveIngredient(
             id = 109,
             activeIngredientEn = "Fusidic Acid",
-            activeIngredientAr = "حمض الفوسيبيك (فوسيبريد)",
+            activeIngredientAr = "حمض الفوسيبيك",
             category = "الأدوية الجلدية والموضعية",
             dosageForms = listOf("كريمة", "مرهم", "قطرات عينية"),
             iconType = "cream",
             primaryUse = "مضاد حيوي موضعي للإنتانات الجلدية البكتيرية والقوباء.",
-            practicalNote = "ممتاز لالتهابات الجلد البكتيرية الموضعية؛ لا يُفرط في استخدامه لتجنب المقاومة."
+            practicalNote = "ممتاز لالتهابات الجلد البكتيرية الموضعية؛ لا يُفرط في استخدامه."
         ),
         ActiveIngredient(
             id = 110,
             activeIngredientEn = "Adapalene",
-            activeIngredientAr = "أدابالين (ريتينويد موضعي)",
+            activeIngredientAr = "أدابالين",
             category = "الأدوية الجلدية والموضعية",
             dosageForms = listOf("جل", "كريمة"),
             iconType = "cream",
             primaryUse = "علاج حب الشباب وتجديد خلايا البشرة المسدودة.",
-            practicalNote = "يُستخدم ليلاً فقط؛ يسبب جفاف واحمرار خفيف في الأسابيع الأولى، ويجب استخدام واقي شمس نهاراً."
+            practicalNote = "يُستخدم ليلاً فقط؛ يسبب جفاف واحمرار خفيف، ويجب استخدام واقي شمس."
         ),
         ActiveIngredient(
             id = 111,
@@ -1150,7 +1150,7 @@ object PharmaRepository {
             dosageForms = listOf("كريمة / غسول 5%"),
             iconType = "cream",
             primaryUse = "مبيد طفيلي موضعي لعلاج الجرب والقمل.",
-            practicalNote = "يُدهن الجسم من الرأس لأخمص القدمين ويُترك لمدة 8-14 ساعة ثم يُغسل جيداً."
+            practicalNote = "يُدهن الجسم من الرأس لأخمص القدمين ويُترك لمدة 8-14 ساعة ثم يُغسل."
         ),
         ActiveIngredient(
             id = 112,
@@ -1160,7 +1160,7 @@ object PharmaRepository {
             dosageForms = listOf("كريمة حروق"),
             iconType = "cream",
             primaryUse = "مضاد بكتيري موضعي واسع الطيف للوقاية وعلاج التهابات الحروق والجروح.",
-            practicalNote = "يوضع بطبقة سميكة نسبياً فوق الحروق وتُغطى بشاش معقم؛ يلون الجلد بلون رمادي مؤقت."
+            practicalNote = "يوضع بطبقة سميكة نسبياً فوق الحروق وتُغطى بشاش معقم."
         ),
 
         // ==========================================
@@ -1174,7 +1174,7 @@ object PharmaRepository {
             dosageForms = listOf("كبسولات جيلاتينية", "قطرات", "حقن عضلية"),
             iconType = "capsule",
             primaryUse = "دعم امتصاص الكالسيوم وصحة العظام والمناعة.",
-            practicalNote = "يُؤخذ مع وجبة تحتوي على دهون صحية لضمان الامتصاص الأمثل لأنه ذائب في الدهون."
+            practicalNote = "يُؤخذ مع وجبة تحتوي على دهون صحية لضمان الامتصاص الأمثل."
         ),
         ActiveIngredient(
             id = 114,
@@ -1184,27 +1184,27 @@ object PharmaRepository {
             dosageForms = listOf("أقراص", "أقراص فوارة", "شراب"),
             iconType = "tablet",
             primaryUse = "مضاد أكسدة قوي، داعم للمناعة وتصنيع الكولاجين.",
-            practicalNote = "الجرعات العالية جداً قد تسبب اضطرابات هضمية وحصى ككلية لدى المستعدين."
+            practicalNote = "الجرعات العالية جداً قد تسبب اضطرابات هضمية وحصى ككلية."
         ),
         ActiveIngredient(
             id = 115,
             activeIngredientEn = "Cyanocobalamin (Vitamin B12)",
-            activeIngredientAr = "فيتامين ب12 (سيانوكوبالامين / ميثيل كوبالامين)",
+            activeIngredientAr = "فيتامين ب12",
             category = "الفيتامينات والمعادن",
             dosageForms = listOf("أقراص تحت اللسان", "حقن عضلية", "بخاخ أنفي"),
             iconType = "injection",
             primaryUse = "دعم الأعصاب وتكوين كريات الدم الحمراء وعلاج فقر الدم.",
-            practicalNote = "الحقن العضلية تعطى بانتظام حسب وصفة الطبيب لعلاج النقص الشديد أو اعتلال الأعصاب."
+            practicalNote = "الحقن العضلية تعطى بانتظام حسب وصفة الطبيب لعلاج النقص الشديد."
         ),
         ActiveIngredient(
             id = 116,
-            activeIngredientEn = "Ferrous Sulfate / Fumarate",
-            activeIngredientAr = "حديد (كبريتات الحديدوز / فيومرات)",
+            activeIngredientEn = "Ferrous Sulfate",
+            activeIngredientAr = "حديد (كبريتات الحديدوز)",
             category = "الفيتامينات والمعادن",
             dosageForms = listOf("أقراص", "شراب", "قطرات"),
             iconType = "tablet",
             primaryUse = "علاج والوقاية من فقر الدم الناجم عن نقص الحديد (الأنيميا).",
-            practicalNote = "يلون البراز بلون أسود داكن (طبيعي وغير مقلق)؛ يفضل أخذه على معدة فارغة أو مع عصير ليمون لتحسين الامتصاص."
+            practicalNote = "يلون البراز بلون أسود داكن (طبيعي وغير مقلق)."
         ),
         ActiveIngredient(
             id = 117,
@@ -1214,7 +1214,7 @@ object PharmaRepository {
             dosageForms = listOf("أقراص للمضغ", "أقراص فموية"),
             iconType = "tablet",
             primaryUse = "دعم كثافة العظام والوقاية من هشاشة العظام.",
-            practicalNote = "يُؤخذ مقسماً على جرعات (أقل من 500 مغ للجرعة الواحدة) لضمان أقصى امتصاص معوي."
+            practicalNote = "يُؤخذ مقسماً على جرعات (أقل من 500 مغ للجرعة الواحدة)."
         ),
         ActiveIngredient(
             id = 118,
@@ -1223,7 +1223,7 @@ object PharmaRepository {
             category = "الفيتامينات والمعادن",
             dosageForms = listOf("أقراص"),
             iconType = "tablet",
-            primaryUse = "ضروري لانقسام الخلايا وتكوين الدم، وأساسي قبل وأثناء الحمل لتشوهات الأنبوب العصبي.",
+            primaryUse = "ضروري لانقسام الخلايا وتكوين الدم، وأساسي قبل وأثناء الحمل.",
             practicalNote = "جرعة 400 ميكروغرام أساسية للنساء الحوامل أو المخططات للحمل."
         ),
         ActiveIngredient(
@@ -1233,18 +1233,25 @@ object PharmaRepository {
             category = "الفيتامينات والمعادن",
             dosageForms = listOf("أقراص", "شراب", "قطرات"),
             iconType = "tablet",
-            primaryUse = "دعم المناعة، التئام الجروح، وتقليل مدة نزلات البرد والإسهال عند الأطفال.",
+            primaryUse = "دعم المناعة، التئام الجروح، وتقليل مدة نزلات البرد والإسهال.",
             practicalNote = "قد يسبب غثيان خفيف إذا أُخذ على معدة فارغة؛ يُفضل بعد الطعام."
         ),
         ActiveIngredient(
             id = 120,
             activeIngredientEn = "Multivitamin Complex",
-            activeIngredientAr = "مجموعة الفيتامينات المتعددة (مัลتي فيتامين)",
+            activeIngredientAr = "مجموعة الفيتامينات المتعددة (ملتي فيتامين)",
             category = "الفيتامينات والمعادن",
             dosageForms = listOf("أقراص", "كبسولات", "شراب"),
             iconType = "capsule",
             primaryUse = "تعويض النقص الغذائي العام ودعم الحيوية والنشاط اليومي.",
-            practicalNote = "تُؤخذ صباحاً مع وجبة الإفطار لتعزيز الامتصاص وإمداد الجسم بالطاقة طوال اليوم."
+            practicalNote = "تُؤخذ صباحاً مع وجبة الإفطار لتعزيز الامتصاص وإمداد الجسم بالطاقة."
         )
     )
+
+    private val rawList = originalIngredients + PharmaRepositoryPart2.ingredientsPart2 + PharmaRepositoryPart3.ingredientsPart3
+
+    // Automatic 100% sequential re-indexing with zero duplication
+    val ingredients = rawList.mapIndexed { index, item ->
+        item.copy(id = index + 1)
+    }
 }
