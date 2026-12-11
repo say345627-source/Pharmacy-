@@ -40,10 +40,19 @@ fun HomeScreen(
     val isBatchReviewMode by viewModel.isBatchReviewMode.collectAsState()
     val selectedBatchIndex by viewModel.selectedBatchIndex.collectAsState()
     val isRandomQuizMode by viewModel.isRandomQuizMode.collectAsState()
+    val randomQuizItems by viewModel.randomQuizItems.collectAsState()
     val currentStudyDay by viewModel.currentStudyDay.collectAsState()
+    val dailyStudyCount by viewModel.dailyStudyCount.collectAsState()
     val masteredIds by viewModel.masteredIds.collectAsState()
 
-    val ingredients = viewModel.filteredIngredients
+    // Recalculate the visible list whenever a newly generated random batch arrives.
+    val ingredients = remember(
+        searchQuery, selectedCategory, filterMode, isDailyPlanMode,
+        isBatchReviewMode, selectedBatchIndex, isRandomQuizMode,
+        randomQuizItems, currentStudyDay, dailyStudyCount, masteredIds
+    ) {
+        viewModel.filteredIngredients
+    }
     val totalCount = viewModel.allIngredients.size
     val todaysDrug = viewModel.todaysDrug
     val batches = viewModel.batches
